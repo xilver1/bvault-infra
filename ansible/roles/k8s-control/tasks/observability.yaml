@@ -33,6 +33,8 @@
           rule_files: []
       # The agent mode strictly collects and forwards metrics
       server:
+        global:
+          scrape_interval: 15s
         defaultFlagsOverride:
           - --agent
           - --config.file=/etc/config/prometheus.yml
