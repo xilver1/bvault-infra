@@ -29,11 +29,11 @@
     4.4. Writes an ssh hardened config to /etc/ssh/sshd_config.d
     4.5. Writes injected tailscale auth key to /target/etc/tailscale-bootstrap.key and fixes its permissions
     4.6. Writes a oneshot bootstrap service file for tailscale, which executes:
-    `/usr/bin/tailscale up --authkey=file:/etc/tailscale-bootstrap.key --advertise-routes=192.168.0.190/31,192.168.0.192/26 --accept-dns=false --hostname={{ hostname }} --ssh=false`
+    `/usr/bin/tailscale up --authkey=file:/etc/tailscale-bootstrap.key --advertise-routes=192.168.0.190/31,192.168.0.192/26,192.168.0.102/32 --accept-dns=false --hostname={{ hostname }} --ssh=false`
     This uses the previously bootstrapped temporary tailscale key, advertises the network segment and basically registers this device to the tailnet.
     4.7 Destroy rendered artifacts
 
-NOTE: Routes advertised are: .190–.255. Sixty-six addresses. 
+NOTE: Routes advertised are: .190–.255, sixty-six addresses, and .102 (the LiteLLM VM). 
 NOTE 2: From here the bastion is in the CI inventory. Everything above this line is manual, once, by hand. Everything below it is automated.
 
 # compute

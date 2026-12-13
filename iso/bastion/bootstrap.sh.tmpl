@@ -53,7 +53,7 @@ ConditionPathExists=/etc/tailscale-bootstrap.key
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/bin/tailscale up --authkey=file:/etc/tailscale-bootstrap.key --advertise-routes=192.168.0.190/31,192.168.0.192/26 --accept-dns=false --hostname=bastion --ssh=false
+ExecStart=/usr/bin/tailscale up --authkey=file:/etc/tailscale-bootstrap.key --advertise-routes=192.168.0.190/31,192.168.0.192/26,192.168.0.102/32 --accept-dns=false --hostname=bastion --ssh=false
 ExecStartPost=/bin/rm -f /etc/tailscale-bootstrap.key
 ExecStartPost=/bin/systemctl disable tailscale-bootstrap.service
 

@@ -8,15 +8,17 @@
 	},
 
 	// Routes advertised by a tag:subnet-router node are approved without a
-	// human clicking approve in the console. Both routes need an entry:
-	// approving one of two gives you a router that reaches half the lab.
+	// human clicking approve in the console. Every route needs an entry:
+	// one left out is advertised but not reachable.
 	//
 	// 192.168.0.190/31 -> .190-.191  (compute, bastion)
 	// 192.168.0.192/26 -> .192-.255  (media, k8s VMs)
+	// 192.168.0.102/32 -> .102       (LiteLLM VM; not granted to CI)
 	"autoApprovers": {
 		"routes": {
 			"192.168.0.190/31": ["tag:subnet-router"],
 			"192.168.0.192/26": ["tag:subnet-router"],
+			"192.168.0.102/32": ["tag:subnet-router"],
 		},
 	},
 
